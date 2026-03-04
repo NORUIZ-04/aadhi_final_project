@@ -34,6 +34,9 @@ from app.routers import feedback
 from app.routers import admin
 from app.routers import chatbot
 from fastapi.staticfiles import StaticFiles
+from app.routers import analytics
+
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -71,6 +74,7 @@ app.include_router(dashboard.router)
 app.include_router(feedback.router)
 app.include_router(admin.router)
 app.include_router(chatbot.router)
+app.include_router(analytics.router)
 
 app.include_router(ws_dashboard.router)
 

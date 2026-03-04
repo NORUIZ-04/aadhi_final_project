@@ -1,14 +1,32 @@
 from pydantic import BaseModel
 
-class FeedbackCreate(BaseModel):
-    registration_id: int
-    main_event_id: int
-    sub_event_id: int | None = None
-    rating: int
-    review: str | None = None
 
-class FeedbackResponse(FeedbackCreate):
+class FeedbackCreate(BaseModel):
+
+    event_id: int
+
+    rating: int
+    organization: int
+    content_quality: int
+    speaker_quality: int
+
+    recommend: bool
+    comment: str
+
+
+class FeedbackResponse(BaseModel):
+
     id: int
+    user_id: int
+    event_id: int
+
+    rating: int
+    organization: int
+    content_quality: int
+    speaker_quality: int
+
+    recommend: bool
+    comment: str
 
     class Config:
         from_attributes = True
